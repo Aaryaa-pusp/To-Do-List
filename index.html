@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TO - DO LIST</title>
+
+    <style>
+      body {
+        margin: 0;
+        transition: background-image 0.5s ease-in;
+        height: 100vh;
+        width: 100vw;
+        background-image: url("https://i.pinimg.com/736x/14/f1/6d/14f16deb4ad78143c3428e14660fb174.jpg");
+        background-repeat: no-repeat;
+        background-size: cover;
+        overflow: hidden;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .navbar {
+        width: 100%;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        background-color: rgba(0, 0, 0, 0.7);
+        backdrop-filter: 20px;
+        -webkit-backdrop-filter: 20px;
+      }
+
+      .navbar-brand img {
+        height: 50px;
+        width: 150px;
+        background-size: contain;
+      }
+
+      .addbtn {
+        background-color: rgba(255, 255, 255, 0.5);
+        border: 5px solid rgba(255, 255, 255, 0.9);
+        font-size: 20px;
+        border-radius: 30px;
+        padding: 10px 20px;
+        margin-left: 70%;
+        margin-top: 50px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      table {
+        margin-top: 20px;
+        max-height: 500px;
+        background-color: rgba(255, 255, 255, 0.5);
+        border-radius: 20px;
+        margin-left: 50%;
+        transform: translateX(-50%);
+        border: 1px solid white;
+        border-collapse: separate;
+      }
+
+      table th,
+      td {
+        height: 50px;
+        width: max-content;
+        padding: 0 30px;
+        font-size: 20px;
+      }
+
+      .formoverlay {
+        height: 400px;
+        background-color: white;
+        width: 350px;
+        padding: 20px;
+        border-radius: 35px;
+        background-color: rgba(255, 255, 255, 0.7);
+        font-size: 18px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: none;
+      }
+
+      .changebackground {
+        background-color: rgba(255, 255, 255, 0.8);
+        width: max-content;
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-size: 18px;
+        margin-top: 300px;
+        cursor: pointer;
+        position: absolute;
+        right: 10%;
+        font-weight: 700;
+      }
+
+      .blur {
+        filter: blur(6px);
+        pointer-events: none;
+      }
+
+      .formoverlay input {
+        height: 40px;
+        width: 90%;
+        margin-left: 50%;
+        transform: translateX(-50%);
+        border-radius: 20px;
+        padding-left: 12px;
+        padding-right: 10px;
+        font-size: 16px;
+        border: 1px solid white;
+        box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.4);
+        z-index: 10;
+      }
+
+      .formoverlay p {
+        height: 0px;
+      }
+
+      .formoverlay button {
+        background-color: rgba(255, 255, 255, 0.6);
+        font-size: 18px;
+        padding: 10px 20px;
+        border-radius: 20px;
+        border: 1px solid white;
+        margin-top: 20px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body id="mainbody">
+    <div class="content">
+      <nav class="navbar">
+        <a class="navbar-brand" href="#">
+          <img
+            src="https://www.1stop.ai/images/1Stop_logo_New_Png.png"
+            alt="1Stop Logo"
+          />
+        </a>
+      </nav>
+
+      <button class="addbtn">Add Task</button>
+      <table>
+        <tr>
+          <th>#</th>
+          <th>Task/Action</th>
+          <th>Responsible</th>
+          <th>ETA</th>
+          <th>Status</th>
+        </tr>
+      </table>
+
+      <div class="changebackground">Change Background 🎨</div>
+    </div>
+
+    <div class="formoverlay">
+      <p>ADD TASK</p>
+      <hr />
+      <p>Enter the task:</p>
+      <br />
+      <input type="text" placeholder="Enter task" class="taskentry" required />
+      <br />
+      <p>Enter responsible person:</p>
+      <br />
+      <input
+        type="text"
+        placeholder="Responsible person"
+        class="personentry"
+        required
+      />
+      <br />
+      <p>Enter Date/Day:</p>
+      <br />
+      <input type="datetime-local" class="dateentry" required /> <br />
+      
+      <button type="button" class="formbtn submitbutton">Add task</button>
+      <button type="reset" class="formbtn resetbutton">Reset</button>
+      <button class="backbtn formbtn">Back</button>
+    </div>
+
+    <script>
+      const taskinput = document.querySelector(".taskentry");
+      const personinput = document.querySelector(".personentry");
+      const dateinput = document.querySelector(".dateentry");
+      const table = document.querySelector("table");
+      const form = document.querySelector(".formoverlay");
+      const content = document.querySelector(".content");
+      const addbtn = document.querySelector(".addbtn");
+      const resetbtn = document.querySelector('button[type="reset"]');
+      const backbtn = document.querySelector(".backbtn");
+
+      addbtn.addEventListener("click", () => {
+        form.style.display = "block";
+        content.classList.add("blur");
+        taskinput.focus();
+      });
+
+      const resetBtn = form.querySelector(".resetbutton");
+
+      resetBtn.addEventListener("click", () => {
+        // clear the inputs
+        taskinput.value = "";
+        personinput.value = "";
+        dateinput.value = "";
+      });
+
+      const backBtn = form.querySelector(".backbtn");
+
+      backBtn.addEventListener("click", () => {
+        form.style.display = "none";
+        content.classList.remove("blur");
+      });
+
+      form
+        .querySelector(".submitbutton")
+        .addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const task = taskinput.value.trim();
+          const person = personinput.value.trim();
+          const eta = dateinput.value;
+
+          if (task && person && eta) {
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+            <td> </td>
+            <td>${task}</td>
+            <td>${person}</td>
+            <td>${new Date(eta).toLocaleString()}</td>
+            <td>
+              <button class="donebtn">✅</button>
+              <button class="delbtn">🗑️</button>
+            </td>
+            `;
+
+            table.appendChild(row);
+            updateNumbers();
+            form.reset();
+            form.style.display = "none";
+            content.classList.remove("blur");
+          } else {
+            alert("Please fill all fields.");
+          }
+        });
+
+      table.addEventListener("click", (e) => {
+        if (e.target.classList.contains("delbtn")) {
+          e.target.closest("tr").remove();
+          updateNumbers();
+        } else if (e.target.classList.contains("donebtn")) {
+          const row = e.target.closest("tr");
+          row.style.textDecoration = "line-through";
+          row.style.opacity = "0.5";
+        }
+      });
+
+      // To change background images
+
+      const images = [
+        "https://i.pinimg.com/736x/93/c3/3c/93c33c39a935ce802da2eed728afbced.jpg",
+        "https://i.pinimg.com/736x/12/df/95/12df95c6014288503dd5648d0c0d1a6d.jpg",
+        "https://i.pinimg.com/736x/bb/d8/d5/bbd8d539d25e74d26a65cf7c80803a72.jpg",
+        "https://i.pinimg.com/736x/8b/49/03/8b49039c1cf8f27ed697c327ec7cc131.jpg",
+        "https://i.pinimg.com/736x/14/f1/6d/14f16deb4ad78143c3428e14660fb174.jpg",
+      ];
+
+      let currindx = 0;
+
+      document
+        .querySelector(".changebackground")
+        .addEventListener("click", () => {
+          document.getElementById(
+            "mainbody"
+          ).style.backgroundImage = `url(${images[currindx]})`;
+          currindx = (currindx + 1) % images.length;
+        });
+    </script>
+  </body>
+</html>
